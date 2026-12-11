@@ -1,5 +1,5 @@
 'use strict';
-const KEY='lifeos-data-v1',today=()=>new Date().toISOString().slice(0,10),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='lifeos-data-v1',today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const defaults=()=>({transactions:[],tasks:[],projects:[],goals:[],notes:[],habits:[{id:'h1',title:'Belajar 20 menit',done:false},{id:'h2',title:'Membaca hal baru',done:false},{id:'h3',title:'Merapikan catatan',done:false},{id:'h4',title:'Evaluasi hari ini',done:false}],habitDate:today(),habitStreak:0,lastHabitDone:''});
 let db;try{db={...defaults(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){db=defaults()}
 let type='',editId=null;const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID'),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9,7 +9,7 @@ const paths={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1
 function svg(n){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(paths[n]||paths.note)+'</g></svg>'}
 $$('[data-icon]').forEach(x=>x.innerHTML=svg(x.dataset.icon));
 const pageNames={home:'Ringkasan',money:'Keuangan',study:'Perencana belajar',projects:'Proyek',goals:'Target & kebiasaan',notes:'Catatan'};
-function go(p){$$('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));$$('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('#crumb').textContent=pageNames[p]||pageNames.home;window.scrollTo({top:0,behavior:'smooth'})}
+function go(p){$$('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));$$('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('#crumb').textContent=pageNames[p]||pageNames.home;window.scrollTo({top:0,behavior:'smooth'});if(p==='money'&&$('#moneyChart'))chart(db.transactions.filter(x=>(x.date||'').startsWith(month())))}
 $$('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)openForm(b.dataset.add);const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 $('#date').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
 const specs={
