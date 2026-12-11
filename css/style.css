@@ -44,3 +44,49 @@ main{padding-top:25px}.top{min-height:42px;margin-bottom:39px;padding-bottom:14p
 .mobile{gap:3px;padding:9px 5px max(10px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 92%,transparent);border-top-color:color-mix(in srgb,var(--line) 75%,var(--accent));box-shadow:0 -8px 30px #0002}.mobile button{flex:1;position:relative;border-radius:9px;padding:6px 1px;font-size:9px;font-weight:600;gap:4px}.mobile button.active{color:var(--accent-strong);background:var(--accent-soft)}.mobile button.active:before{content:"";position:absolute;top:-9px;left:35%;right:35%;height:2px;border-radius:4px;background:var(--accent)}.mobile .nav-icon{width:20px;height:20px}.mobile .nav-icon svg{width:18px;height:18px}
 @media(max-width:760px){main{padding:16px 14px 112px}.top{margin-bottom:28px;padding-bottom:12px}.actions{grid-template-columns:minmax(0,1fr) repeat(4,auto);gap:5px}.global-search{height:36px}.iconbtn{height:35px;padding:0 9px;font-size:9px}.modal{align-items:flex-end;padding:10px}.modalbox{border-radius:18px 18px 12px 12px;padding:22px 18px;max-height:88dvh}.modal-actions{position:sticky;bottom:-1px;padding-top:12px;background:var(--surface)}.mobile button{font-size:8px}}
 @media(max-width:400px){.actions{grid-template-columns:repeat(4,minmax(0,auto))}.global-search{grid-column:1/-1;grid-row:1}.mobile button{font-size:7px}.mobile .nav-icon{height:18px}}
+
+
+/* Professional finish: hierarchy, accessibility, showcase and mobile ergonomics */
+:root{--surface-raised:color-mix(in srgb,var(--surface) 82%,var(--surface2))}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+.hero h1,.heading,.card h3,.empty-state strong{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+button,a,input,select,textarea{touch-action:manipulation}
+a{color:inherit}
+.skip-link{position:fixed;z-index:100;top:10px;left:10px;padding:10px 14px;border-radius:8px;background:var(--accent);color:var(--ink);font-weight:700;transform:translateY(-150%);transition:transform .18s}
+.skip-link:focus{transform:translateY(0)}
+.project-grid{align-items:stretch}
+.project-card{grid-column:span 6;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.project-cover{height:clamp(155px,22vw,245px);position:relative;overflow:hidden;background:var(--surface2);border-bottom:1px solid var(--line)}
+.project-cover>img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover .project-cover>img{transform:scale(1.035)}
+.project-cover>.tag{position:absolute;top:13px;right:13px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);color:var(--text);border:1px solid var(--line);padding:6px 9px}
+.project-cover-placeholder{height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:24px;background:radial-gradient(ellipse at 80% 10%,color-mix(in srgb,var(--accent) 25%,transparent),transparent 42%),linear-gradient(135deg,var(--surface2),var(--bg))}
+.project-cover-placeholder span{font-size:9px;letter-spacing:2px;color:var(--accent);font-weight:800}
+.project-cover-placeholder strong{font:500 clamp(24px,3vw,38px) Georgia,serif;max-width:80%;line-height:1.1;margin-top:13px}
+.project-cover-placeholder small{color:var(--muted);font-size:10px;margin-top:8px}
+.project-content{padding:20px 21px 18px;display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:20px}
+.project-content h3{margin:0 0 7px;font-size:22px}
+.project-content .sub{font-size:11px}
+.project-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.project-detail,.project-more{color:var(--accent-strong);font-size:10px;font-weight:700;text-decoration:none;letter-spacing:.01em}
+.project-detail:hover,.project-more:hover{text-decoration:underline;text-underline-offset:4px}
+.project-manage{display:flex;gap:6px}
+.project-more{display:inline-flex;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);width:100%}
+.portfolio-link{display:inline-flex;align-items:center;text-decoration:none}
+.page h1.heading{margin-top:12px}
+.card,.modalbox{box-shadow:0 12px 36px color-mix(in srgb,#000 15%,transparent)}
+.card:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.search{min-height:38px;padding:0 12px;border:1px solid var(--line);color:var(--text)}
+.empty-state{padding:34px 18px}
+.tablewrap{overflow-x:auto;overscroll-behavior-x:contain}
+.table{min-width:620px}
+@media(max-width:760px){
+ .project-card{grid-column:span 12}
+ .project-cover{height:190px}
+ .project-content{padding:17px}
+ .project-actions{align-items:flex-start}
+ .mobile{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+ .mobile::-webkit-scrollbar{display:none}
+ .mobile button{flex:1 0 54px}
+}
+@media(prefers-reduced-motion:reduce){.project-cover>img{transition:none}.project-card:hover .project-cover>img{transform:none}}
